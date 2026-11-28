@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Test modulo</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#F2F2F0;color:#17181A;margin:0;padding:24px;line-height:1.5}
+  .box{max-width:520px;margin:0 auto;background:#fff;padding:22px;border-radius:8px;border-top:4px solid #E0A23A}
+  h1{font-size:22px;margin:0 0 8px}
+  button{font-size:17px;font-weight:600;background:#E0A23A;border:none;border-radius:4px;padding:14px 20px;width:100%;margin-top:14px}
+  pre{white-space:pre-wrap;word-break:break-word;background:#17181A;color:#F5F4F0;padding:14px;border-radius:6px;font-size:14px;min-height:60px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Test del modulo contatti</h1>
+  <p>Premi il pulsante: viene inviato un contatto di prova a FormSubmit e qui sotto compare la risposta del servizio.</p>
+  <button id="go" type="button">Invia contatto di prova</button>
+  <p><b>Risposta:</b></p>
+  <pre id="out">—</pre>
+</div>
+<script>
+document.getElementById('go').addEventListener('click', function(){
+  var out = document.getElementById('out');
+  out.textContent = 'Invio in corso…';
+  fetch('https://formsubmit.co/ajax/albertomariani2@gmail.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ _subject: 'Test attivazione modulo ALM', _captcha: 'false', nome: 'Test', messaggio: 'Invio di prova dalla pagina test-modulo' })
+  }).then(function(r){
+    return r.text().then(function(t){ out.textContent = 'Stato HTTP: ' + r.status + '\n\n' + t; });
+  }).catch(function(e){
+    out.textContent = 'Errore di rete: ' + e;
+  });
+});
+</script>
+</body>
+</html>
