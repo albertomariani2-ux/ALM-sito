@@ -282,6 +282,37 @@
   .sc-highlight.warn{background:var(--warn-bg);color:var(--warn-fg);}
   .sc-highlight.bad{background:var(--bad-bg);color:var(--bad-fg);}
   .sc-highlight strong{display:block;font-size:15px;margin-bottom:2px;}
+  /* --- Gate: analisi completa sbloccabile --- */
+  .gate{position:relative}
+  .gate.locked .gated{filter:blur(6px);opacity:.5;pointer-events:none;user-select:none;max-height:340px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+  .unlock{display:none}
+  .gate.locked .unlock{display:block;position:relative;margin:-60px auto 20px;max-width:560px;background:var(--graphite);color:var(--white);border-radius:var(--radius);padding:22px 22px;border-top:4px solid var(--amber);box-shadow:0 14px 34px rgba(22,33,43,.28)}
+  .unlock h3{margin:0;font-size:19px}
+  .unlock .sub{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:#B9C2CB}
+  .unlock form{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+  .unlock .t{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#B9C2CB;margin:0 0 4px}
+  .unlock input[type=text],.unlock input[type=email],.unlock input[type=tel]{width:100%;padding:10px 11px;border:1px solid #3A4A57;border-radius:6px;font-size:15px;font-family:inherit;background:#1E2C37;color:var(--white)}
+  .unlock input:focus{outline:2px solid var(--amber);outline-offset:1px}
+  .unlock .chan{display:flex;gap:18px;font-size:14px}
+  .unlock .chan label,.unlock .chk{color:var(--white);margin:0}
+  .unlock .chan label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px}
+  .unlock .chan input,.unlock .chk input{accent-color:var(--amber);width:16px;height:16px}
+  .unlock .chk{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:#B9C2CB}
+  .unlock .chk input{margin-top:2px;flex:none}
+  .unlock .chk a{color:var(--amber)}
+  .unlock .err{margin:0;font-size:13px;color:#F2806F;min-height:1em}
+  .unlock .fine{margin:0;font-size:11.5px;line-height:1.45;color:var(--neutral-dark)}
+  .unlock button.primary{padding:12px 16px;font-size:14px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .unlocked-bar{display:none;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+  .gate:not(.locked) .unlocked-bar{display:flex}
+  @media print{
+    header,.floating-cta,.cta-banner,.unlock,.unlocked-bar,.row-actions{display:none!important}
+    body{background:#fff}
+    .grid{grid-template-columns:1fr!important}
+    .card{box-shadow:none;border:1px solid #DDD;break-inside:avoid}
+    .gate .gated{filter:none!important;opacity:1!important;max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+  }
 </style>
 </head>
 <body>
@@ -372,6 +403,8 @@
         <div class="kpi-grid" id="kpiGrid"></div>
       </div>
 
+      <div class="gate locked" id="gate">
+      <div class="gated" id="gated">
       <div class="two-col">
         <div class="card">
           <h2>Target Fatturato</h2>
@@ -421,6 +454,36 @@
         </div>
         <div class="note">Linea tratteggiata a 80% = soglia di Pareto (le poche categorie a sinistra della soglia generano la maggior parte del costo).</div>
       </div>
+      </div><!-- /gated -->
+
+      <div class="unlock" id="unlock" role="region" aria-labelledby="unlock-title">
+        <h3 id="unlock-title">Sblocca l’analisi completa</h3>
+        <p class="sub">Target di fatturato, struttura dei costi, waterfall dai ricavi all’utile e analisi di Pareto dei costi, sui tuoi numeri e scaricabili in PDF. Lasciami un contatto e la vedi subito.</p>
+        <form id="leadform" novalidate>
+          <div><label class="t" for="l-nome">Nome e cognome</label><input id="l-nome" type="text" autocomplete="name" required></div>
+          <div><label class="t" for="l-azienda">Azienda (facoltativo)</label><input id="l-azienda" type="text" autocomplete="organization"></div>
+          <div>
+            <span class="t">Come preferisci essere contattato</span>
+            <div class="chan" role="radiogroup">
+              <label><input type="radio" name="canale" value="email" checked> Email</label>
+              <label><input type="radio" name="canale" value="whatsapp"> WhatsApp</label>
+            </div>
+          </div>
+          <div><label class="t" for="l-contatto" id="l-contatto-lab">La tua email</label><input id="l-contatto" type="email" autocomplete="email" required></div>
+          <label class="chk"><input type="checkbox" id="l-privacy" required> <span>Ho letto la <a href="/privacy.html" target="_blank" rel="noopener">privacy policy</a> e acconsento a essere ricontattato in merito a questa richiesta.</span></label>
+          <label class="chk"><input type="checkbox" id="l-mkt"> <span>Voglio ricevere ogni tanto nuovi strumenti e approfondimenti di ALM (facoltativo).</span></label>
+          <div class="hp" aria-hidden="true"><label>Non compilare<input type="text" id="l-hp" tabindex="-1" autocomplete="off"></label></div>
+          <p class="err" id="l-err" role="alert"></p>
+          <button class="primary" type="submit" id="l-btn">Mostra l’analisi completa</button>
+          <p class="fine">Insieme al contatto mi arrivano i principali numeri che hai inserito (ricavi, utile, margine e indicatori critici), così posso risponderti nel merito. Nessuna newsletter senza il tuo consenso.</p>
+        </form>
+      </div>
+
+      <div class="unlocked-bar">
+        <button class="primary" type="button" onclick="window.print()">Scarica il report in PDF</button>
+        <span class="note" style="margin:0">Scegli “Salva come PDF” nella finestra di stampa.</span>
+      </div>
+      </div><!-- /gate -->
 
     </div>
   </div>
@@ -857,7 +920,10 @@
 
     updateCtaBanner(flagged);
     updateScontoSimulator(margine);
+    lastSnapshot = { ricavi: eur(R), utile: eur(UTILE), margine: pct(margine), ebitda_margin: pct(ebitdaMargin),
+      roi: pct(roi), indicatori_critici: flagged.map(function(f){ return f.label + (f.cls === "bad" ? " (rosso)" : " (giallo)"); }).join(", ") || "nessuno" };
   }
+  var lastSnapshot = {};
 
   function updateScontoSimulator(margineAnnuale){
     var ordine = parseFloat(document.getElementById("scOrdine").value)||0;
@@ -953,6 +1019,71 @@
 
   renderParetoTable();
   recalc();
+
+  /* ---- sblocco analisi completa ---- */
+  var LEAD_ENDPOINT = 'https://formsubmit.co/ajax/albertomariani2@gmail.com';
+  var LEAD_KEY = 'alm_lead_ok';
+  var gate = document.getElementById('gate'),
+      gated = document.getElementById('gated'),
+      form = document.getElementById('leadform'),
+      cIn = document.getElementById('l-contatto'),
+      cLab = document.getElementById('l-contatto-lab'),
+      err = document.getElementById('l-err'),
+      btn = document.getElementById('l-btn');
+
+  function unlock(){
+    gate.classList.remove('locked');
+    gated.removeAttribute('aria-hidden');
+    try { localStorage.setItem(LEAD_KEY, '1'); } catch(e){}
+  }
+  var already = false;
+  try { already = localStorage.getItem(LEAD_KEY) === '1'; } catch(e){}
+  if (already) unlock(); else gated.setAttribute('aria-hidden', 'true');
+
+  Array.prototype.forEach.call(form.querySelectorAll('input[name=canale]'), function(r){
+    r.addEventListener('change', function(){
+      var wa = form.querySelector('input[name=canale]:checked').value === 'whatsapp';
+      cIn.type = wa ? 'tel' : 'email';
+      cIn.autocomplete = wa ? 'tel' : 'email';
+      cIn.inputMode = wa ? 'tel' : 'email';
+      cLab.textContent = wa ? 'Il tuo numero WhatsApp' : 'La tua email';
+      cIn.value = ''; err.textContent = '';
+    });
+  });
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    err.textContent = '';
+    var nome = document.getElementById('l-nome').value.trim();
+    var az = document.getElementById('l-azienda').value.trim();
+    var canale = form.querySelector('input[name=canale]:checked').value;
+    var cont = cIn.value.trim();
+    if (document.getElementById('l-hp').value) return;
+    if (nome.length < 2){ err.textContent = 'Scrivi il tuo nome.'; return; }
+    if (canale === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cont)){ err.textContent = 'Controlla l’indirizzo email.'; return; }
+    if (canale === 'whatsapp' && cont.replace(/[^\d]/g, '').length < 8){ err.textContent = 'Controlla il numero, con il prefisso se non è italiano.'; return; }
+    if (!document.getElementById('l-privacy').checked){ err.textContent = 'Serve il consenso privacy per continuare.'; return; }
+
+    btn.disabled = true; btn.textContent = 'Un attimo…';
+    var data = {
+      _subject: 'Nuovo contatto – calcolatore economico-gestionale',
+      _template: 'table',
+      _captcha: 'false',
+      strumento: 'Calcolatore economico-gestionale (calcolatore.html)',
+      nome: nome, azienda: az || '—', canale: canale, contatto: cont,
+      marketing: document.getElementById('l-mkt').checked ? 'sì' : 'no'
+    };
+    for (var k in lastSnapshot) data[k] = lastSnapshot[k];
+    fetch(LEAD_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).catch(function(){}).then(function(){
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', { tool: 'calcolatore', canale: canale });
+      unlock();
+      gated.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
 })();
 </script>
 </body>
