@@ -1021,7 +1021,7 @@
   recalc();
 
   /* ---- sblocco analisi completa ---- */
-  var LEAD_ENDPOINT = 'https://formsubmit.co/ajax/albertomariani2@gmail.com';
+  var LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycby9lri6DL-SnFYJuVGcVJSCe3ZL5NH4b5rCFa74QJmD-qK1HrAo1uwQzpjUxEr7DVpB/exec';
   var LEAD_KEY = 'alm_lead_ok';
   var gate = document.getElementById('gate'),
       gated = document.getElementById('gated'),
@@ -1067,8 +1067,6 @@
     btn.disabled = true; btn.textContent = 'Un attimo…';
     var data = {
       _subject: 'Nuovo contatto – calcolatore economico-gestionale',
-      _template: 'table',
-      _captcha: 'false',
       strumento: 'Calcolatore economico-gestionale (calcolatore.html)',
       nome: nome, azienda: az || '—', canale: canale, contatto: cont,
       marketing: document.getElementById('l-mkt').checked ? 'sì' : 'no'
@@ -1076,7 +1074,8 @@
     for (var k in lastSnapshot) data[k] = lastSnapshot[k];
     fetch(LEAD_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(data)
     }).catch(function(){}).then(function(){
       if (typeof gtag === 'function') gtag('event', 'generate_lead', { tool: 'calcolatore', canale: canale });
