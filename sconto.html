@@ -115,6 +115,38 @@
   tbody tr.here td{background:#FBF1DF;font-weight:600}
   td.bad{color:var(--bad);font-weight:600}
 
+  /* gate: dettaglio sbloccabile */
+  .gate{position:relative;margin-top:34px}
+  .gate .gated{transition:filter .3s}
+  .gate.locked .gated{filter:blur(6px);opacity:.5;pointer-events:none;user-select:none;max-height:280px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+  .gate.locked .gated > :first-child{margin-top:0}
+  .unlock{display:none}
+  .gate.locked .unlock{display:block;position:relative;margin:-40px auto 0;max-width:560px;background:var(--ink);color:#F5F4F0;padding:26px 24px;border-top:4px solid var(--amber);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+  .unlock h3{font-size:clamp(20px,5vw,25px);letter-spacing:.5px}
+  .unlock .sub{margin-top:10px;font-size:15.5px;color:#C7C7C1}
+  .unlock form{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .unlock label.t{font-family:Oswald,Arial,sans-serif;font-size:12px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:#C7C7C1;display:block;margin-bottom:5px}
+  .unlock input[type=text],.unlock input[type=email],.unlock input[type=tel]{width:100%;font-family:Barlow,sans-serif;font-size:17px;padding:11px 12px;border:1.5px solid var(--line-dark);border-radius:3px;background:#222427;color:#F5F4F0}
+  .unlock input:focus{outline:2.5px solid var(--amber);outline-offset:1px}
+  .unlock .chan{display:flex;gap:18px;flex-wrap:wrap;font-size:16px}
+  .unlock .chan label{display:flex;align-items:center;gap:7px;cursor:pointer}
+  .unlock .chan input{accent-color:var(--amber);width:17px;height:17px}
+  .unlock .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:#C7C7C1}
+  .unlock .chk input{margin-top:3px;flex:none;width:17px;height:17px;accent-color:var(--amber)}
+  .unlock .chk a{color:var(--amber)}
+  .unlock .err{font-size:14.5px;color:var(--bad-soft);min-height:1em}
+  .unlock .fine{font-size:13px;line-height:1.45;color:var(--muted-dark)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .unlocked-bar{display:none;margin-top:28px;gap:14px;align-items:center;flex-wrap:wrap}
+  .gate:not(.locked) .unlocked-bar{display:flex}
+  .print-btn{font-family:Oswald,Arial,sans-serif;font-size:15px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;background:var(--ink);color:#F5F4F0;border:none;border-radius:3px;padding:13px 20px;cursor:pointer}
+  .print-btn:focus-visible{outline:2.5px solid var(--amber);outline-offset:3px}
+  @media print{
+    .hero,.capture,.unlock,.unlocked-bar,.hint,.sig .pv{display:none!important}
+    body{background:#fff}
+    .gate .gated{filter:none!important;opacity:1!important;max-height:none!important}
+  }
+
   /* capture */
   .capture{background:var(--ink);color:#F5F4F0;padding-block:40px;margin-top:44px}
   .capture h2{font-size:clamp(22px,5.4vw,30px)}
@@ -206,6 +238,8 @@
         <p id="mtext">Alzando i listini del 5% potresti perdere fino al 14,3% dei volumi e guadagnare esattamente come oggi. È la stessa matematica, letta dall'altra parte.</p>
       </div>
 
+      <div class="gate locked" id="gate">
+      <div class="gated" id="gated">
       <div class="chartwrap">
         <h3>Il volume necessario, al crescere dello sconto</h3>
         <svg viewBox="0 0 420 240" role="img" aria-label="Curva del volume aggiuntivo necessario al crescere dello sconto concesso: cresce lentamente all'inizio e poi esplode quando lo sconto si avvicina al margine lordo.">
@@ -255,6 +289,36 @@
           </table>
         </div>
       </div>
+      </div><!-- /gated -->
+
+      <div class="unlock" id="unlock" role="region" aria-labelledby="unlock-title">
+        <h3 id="unlock-title">Sblocca l’analisi completa</h3>
+        <p class="sub">La curva sconto per sconto e la tabella con il fatturato aggiuntivo calcolato sui tuoi numeri, scaricabile in PDF. Lasciami un contatto e la vedi subito.</p>
+        <form id="leadform" novalidate>
+          <div><label class="t" for="l-nome">Nome e cognome</label><input id="l-nome" name="nome" type="text" autocomplete="name" required></div>
+          <div><label class="t" for="l-azienda">Azienda <span style="text-transform:none;letter-spacing:0">(facoltativo)</span></label><input id="l-azienda" name="azienda" type="text" autocomplete="organization"></div>
+          <div>
+            <span class="t" style="font-family:Oswald,Arial,sans-serif;font-size:12px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:#C7C7C1;display:block;margin-bottom:6px">Come preferisci essere contattato</span>
+            <div class="chan" role="radiogroup">
+              <label><input type="radio" name="canale" value="email" checked> Email</label>
+              <label><input type="radio" name="canale" value="whatsapp"> WhatsApp</label>
+            </div>
+          </div>
+          <div><label class="t" for="l-contatto" id="l-contatto-lab">La tua email</label><input id="l-contatto" name="contatto" type="email" autocomplete="email" required></div>
+          <label class="chk"><input type="checkbox" id="l-privacy" required> <span>Ho letto la <a href="/privacy.html" target="_blank" rel="noopener">privacy policy</a> e acconsento a essere ricontattato in merito a questa richiesta.</span></label>
+          <label class="chk"><input type="checkbox" id="l-mkt"> <span>Voglio ricevere ogni tanto nuovi strumenti e approfondimenti di ALM (facoltativo).</span></label>
+          <div class="hp" aria-hidden="true"><label>Non compilare<input type="text" id="l-hp" tabindex="-1" autocomplete="off"></label></div>
+          <p class="err" id="l-err" role="alert"></p>
+          <button class="wa" type="submit" id="l-btn">Mostra l’analisi completa</button>
+          <p class="fine">Insieme al contatto mi arrivano i tre numeri che hai inserito, così posso risponderti nel merito. Nessun invio automatico di newsletter senza il tuo consenso.</p>
+        </form>
+      </div>
+
+      <div class="unlocked-bar">
+        <button class="print-btn" type="button" onclick="window.print()">Scarica il report in PDF</button>
+        <p class="hint" style="margin:0">Scegli “Salva come PDF” nella finestra di stampa.</p>
+      </div>
+      </div><!-- /gate -->
     </div>
   </div>
 </section>
@@ -295,7 +359,7 @@
       <div class="nm">ALM</div>
       <div class="rule"></div>
       <div class="ds">Consulenza &amp; Management</div>
-      <p class="pv">Consulenza commerciale e direzione vendite per PMI manifatturiere. I numeri che inserisci restano sul tuo dispositivo: questa pagina non li salva e non li trasmette a nessuno. Vedi anche il <a href="/calcolatore">calcolatore delle trattative perse</a>.</p>
+      <p class="pv">Consulenza commerciale e direzione vendite per PMI manifatturiere. I numeri che inserisci restano sul tuo dispositivo: vengono trasmessi solo se compili il modulo per sbloccare l’analisi completa, insieme al contatto che lasci. Vedi anche il <a href="/calcolatore">calcolatore delle trattative perse</a>.</p>
     </div>
   </div>
 </footer>
@@ -471,6 +535,73 @@
   });
 
   paint();
+
+  /* ---- sblocco analisi completa ---- */
+  var LEAD_ENDPOINT = 'https://formsubmit.co/ajax/albertomariani2@gmail.com';
+  var LEAD_KEY = 'alm_lead_ok';
+  var gate = document.getElementById('gate'),
+      gated = document.getElementById('gated'),
+      form = document.getElementById('leadform'),
+      cIn = document.getElementById('l-contatto'),
+      cLab = document.getElementById('l-contatto-lab'),
+      err = document.getElementById('l-err'),
+      btn = document.getElementById('l-btn');
+
+  function unlock(){
+    gate.classList.remove('locked');
+    gated.removeAttribute('aria-hidden');
+    try { localStorage.setItem(LEAD_KEY, '1'); } catch(e){}
+  }
+  var already = false;
+  try { already = localStorage.getItem(LEAD_KEY) === '1'; } catch(e){}
+  if (already) unlock(); else gated.setAttribute('aria-hidden', 'true');
+
+  Array.prototype.forEach.call(form.querySelectorAll('input[name=canale]'), function(r){
+    r.addEventListener('change', function(){
+      var wa = form.querySelector('input[name=canale]:checked').value === 'whatsapp';
+      cIn.type = wa ? 'tel' : 'email';
+      cIn.autocomplete = wa ? 'tel' : 'email';
+      cIn.inputMode = wa ? 'tel' : 'email';
+      cLab.textContent = wa ? 'Il tuo numero WhatsApp' : 'La tua email';
+      cIn.value = ''; err.textContent = '';
+    });
+  });
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    err.textContent = '';
+    var nome = document.getElementById('l-nome').value.trim();
+    var az = document.getElementById('l-azienda').value.trim();
+    var canale = form.querySelector('input[name=canale]:checked').value;
+    var cont = cIn.value.trim();
+    if (document.getElementById('l-hp').value) return; // bot
+    if (nome.length < 2){ err.textContent = 'Scrivi il tuo nome.'; return; }
+    if (canale === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cont)){ err.textContent = 'Controlla l’indirizzo email.'; return; }
+    if (canale === 'whatsapp' && cont.replace(/[^\d]/g, '').length < 8){ err.textContent = 'Controlla il numero, con il prefisso se non è italiano.'; return; }
+    if (!document.getElementById('l-privacy').checked){ err.textContent = 'Serve il consenso privacy per continuare.'; return; }
+
+    btn.disabled = true; btn.textContent = 'Un attimo…';
+    var data = {
+      _subject: 'Nuovo contatto – calcolatore sconto',
+      _template: 'table',
+      _captcha: 'false',
+      strumento: 'Calcolatore sconto (sconto.html)',
+      nome: nome, azienda: az || '—', canale: canale, contatto: cont,
+      marketing: document.getElementById('l-mkt').checked ? 'sì' : 'no',
+      fatturato: F.value, margine: M.value + '%', sconto: S.value + '%',
+      risultato: pct.textContent
+    };
+    fetch(LEAD_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).catch(function(){}).then(function(){
+      // sblocca comunque: il visitatore non deve restare bloccato da un problema tecnico
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', { tool: 'sconto', canale: canale });
+      unlock();
+      gated.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
 })();
 </script>
 </body>
