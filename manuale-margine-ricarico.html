@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<!-- Google Analytics solo con consenso -->
+<script src="/consenso-cookie.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Margine e ricarico: manuale pratico gratuito | ALM Consulenza &amp; Management</title>
+<meta name="description" content="Manuale gratuito in PDF su margine e ricarico: definizioni, formule, tabella di conversione, effetto degli sconti e come fare il prezzo partendo dal margine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16212B; --ink-deep:#0F171E; --amber:#F0A202;
+    --paper:#F6F5F2; --steel:#5A6773; --line:#26333F; --line-light:#E1DED6;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(15,23,30,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .mark .amberbar{width:22px;height:5px;background:var(--amber);flex:none}
+  .mark .letters{font-family:"Oswald",sans-serif;font-weight:700;font-size:1.5rem;letter-spacing:.06em;color:#fff;line-height:1}
+  nav{display:flex;gap:30px;align-items:center}
+  nav a{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.06em;color:#B9C2CB;text-decoration:none;transition:color .2s}
+  nav a:hover{color:var(--amber)}
+  nav a.btn-nav{color:var(--ink-deep);background:var(--amber);padding:9px 16px}
+  nav a.btn-nav:hover{background:#ffb62e;color:var(--ink-deep)}
+  nav a{white-space:nowrap}
+  @media(min-width:861px) and (max-width:1180px){nav{gap:13px}nav a{font-size:.72rem;letter-spacing:.02em}nav a.btn-nav{padding:8px 10px}.wrap.bar{padding:0 18px}}
+  .nav-toggle{display:none;background:none;border:1px solid var(--line);width:44px;height:44px;flex:none;cursor:pointer;position:relative}
+  .nav-toggle span{position:absolute;left:12px;right:12px;height:2px;background:#fff;transition:.2s}
+  .nav-toggle span:nth-child(1){top:15px}
+  .nav-toggle span:nth-child(2){top:21px}
+  .nav-toggle span:nth-child(3){top:27px}
+  .nav-toggle.open span:nth-child(1){top:21px;transform:rotate(45deg)}
+  .nav-toggle.open span:nth-child(2){opacity:0}
+  .nav-toggle.open span:nth-child(3){top:21px;transform:rotate(-45deg)}
+
+  .page-hero{background:var(--ink-deep);color:#fff;padding:72px 0 56px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--amber)}
+  h1{font-family:"Oswald",sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.02;margin-top:16px}
+  .page-hero p{margin-top:18px;max-width:56ch;color:#C7CFD6;font-size:1.05rem}
+
+  section.block{padding:72px 0}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+  .sec-num{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--amber)}
+  h2{font-family:"Oswald",sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(1.5rem,3.4vw,2.2rem);margin-top:12px}
+  .sec-intro{max-width:60ch;color:var(--steel);margin-top:14px;font-size:1rem}
+
+  .gallery{margin-top:38px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+  .gallery figure{margin:0;background:var(--ink-deep);overflow:hidden;position:relative}
+  .gallery img{display:block;width:100%;height:auto}
+  .gallery.single{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+
+
+  .article{max-width:720px;margin:0 auto;padding:64px 28px 40px}
+  .article .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--amber)}
+  .article h1{font-family:"Oswald",sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(1.9rem,4.6vw,2.9rem);line-height:1.05;margin-top:16px;color:var(--ink)}
+  .article .by{margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--steel)}
+  .article p{margin-top:18px;font-size:1.04rem}
+  .article .lead{font-size:1.15rem;color:var(--steel)}
+  .article h2{font-family:"Oswald",sans-serif;font-weight:600;text-transform:uppercase;font-size:1.45rem;margin-top:46px;letter-spacing:.01em}
+  .article h2 .n{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--amber);margin-right:10px}
+  .formula{margin-top:20px;background:var(--ink-deep);color:#fff;padding:22px 24px;font-family:"IBM Plex Mono",monospace;font-size:.95rem;border-left:4px solid var(--amber);overflow-x:auto}
+  table.ex{width:100%;border-collapse:collapse;margin-top:22px;font-size:.96rem}
+  table.ex th,table.ex td{padding:11px 10px;border-bottom:1px solid var(--line-light);text-align:right}
+  table.ex th:first-child,table.ex td:first-child{text-align:left}
+  table.ex th{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);font-weight:500}
+  table.ex tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+  .note{margin-top:18px;font-size:.92rem;color:var(--steel)}
+  .calc{margin-top:26px;background:#fff;border:1px solid var(--line-light);padding:26px 24px}
+  .calc .row{display:grid;grid-template-columns:1fr 150px 80px;gap:12px;align-items:center;margin-top:12px}
+  .calc label{font-size:.95rem}
+  .calc input{width:100%;padding:10px 12px;font:inherit;border:1px solid var(--line-light);background:var(--paper)}
+  .calc input:focus{outline:2px solid var(--amber);outline-offset:1px}
+  .calc .pct{font-family:"IBM Plex Mono",monospace;text-align:right;color:var(--steel)}
+  .calc .tot{margin-top:20px;padding-top:18px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+  .calc .tot span.v{font-family:"IBM Plex Mono",monospace}
+  .calc .hint{margin:14px 0 0;font-size:.85rem;color:var(--steel)}
+  .cta-box{margin-top:56px;padding:30px 28px;background:var(--ink-deep);color:#fff}
+  .cta-box p{margin-top:0;color:#C7CFD6}
+  .cta-box a{display:inline-block;margin-top:16px;background:var(--amber);color:var(--ink-deep);text-decoration:none;padding:13px 22px;font-family:"IBM Plex Mono",monospace;font-size:.85rem;letter-spacing:.05em}
+  .cta-box a:hover{background:#ffb62e}
+
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start;margin-top:30px}
+  .inside{margin-top:6px}
+  .inside li{margin:10px 0 0 18px;font-size:1.02rem}
+  .prev{display:flex;flex-direction:column;gap:14px}
+  .prev img{width:100%;height:auto;border:1px solid var(--line-light);box-shadow:0 8px 22px rgba(22,33,43,.10)}
+  .prev .cap{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--steel);letter-spacing:.04em}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+  .dl{margin-top:30px;background:var(--ink-deep);color:#fff;padding:26px 24px;border-top:4px solid var(--amber)}
+  .dl h3{font-family:"Oswald",sans-serif;font-weight:600;text-transform:uppercase;font-size:1.25rem;letter-spacing:.02em}
+  .dl p{margin-top:10px;color:#C7CFD6;font-size:.98rem}
+  .dl ul{margin:12px 0 0 18px;color:#C7CFD6;font-size:.95rem}
+  .dl form{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .dl .t{display:block;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#B9C2CB;margin-bottom:5px}
+  .dl input[type=text],.dl input[type=email],.dl input[type=tel]{width:100%;padding:11px 12px;font:inherit;font-size:1rem;border:1px solid var(--line);background:#1E2C37;color:#fff}
+  .dl input:focus{outline:2px solid var(--amber);outline-offset:1px}
+  .dl .chan{display:flex;gap:18px;font-size:.95rem}
+  .dl .chan label{display:flex;align-items:center;gap:7px;cursor:pointer}
+  .dl .chan input,.dl .chk input{accent-color:var(--amber);width:17px;height:17px}
+  .dl .chk{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;line-height:1.45;color:#B9C2CB}
+  .dl .chk input{margin-top:2px;flex:none}
+  .dl .chk a{color:var(--amber)}
+  .dl .err{margin:0;font-size:.88rem;color:#F2806F;min-height:1em}
+  .dl button,.dl .getfile{display:inline-block;background:var(--amber);color:var(--ink-deep);border:none;padding:14px 22px;font-family:"IBM Plex Mono",monospace;font-size:.88rem;letter-spacing:.05em;cursor:pointer;text-decoration:none;text-align:center}
+  .dl button:hover,.dl .getfile:hover{background:#ffb62e}
+  .dl button:focus-visible,.dl .getfile:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .dl .fine{margin:0;font-size:.78rem;color:#8A96A0}
+  .dl .done{display:none}
+  .dl.ok form{display:none}
+  .dl.ok .done{display:block;margin-top:18px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  @media(max-width:560px){.calc .row{grid-template-columns:1fr 110px 62px}}
+
+  footer{background:var(--ink-deep);color:#8A96A0;padding:52px 0 44px}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+  .foot .letters{font-family:"Oswald",sans-serif;font-weight:700;color:#fff;font-size:1.4rem;letter-spacing:.06em}
+  .foot-link{display:inline-block;margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.05em;color:#8A96A0;text-decoration:none}
+  .foot-link:hover{color:var(--amber)}
+  .foot-link+.foot-link{margin-left:18px}
+  .foot .meta{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.05em;text-align:right}
+
+  @media(max-width:860px){
+    nav{position:fixed;top:64px;left:0;right:0;bottom:0;background:var(--ink-deep);flex-direction:column;align-items:flex-start;gap:0;padding:8px 28px 28px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s linear .18s,transform .18s ease;overflow-y:auto}
+    nav.open{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,visibility 0s linear 0s,transform .18s ease}
+    nav a{width:100%;padding:18px 0;font-size:.95rem;border-bottom:1px solid var(--line)}
+    nav a.btn-nav{margin-top:18px;padding:14px 16px;text-align:center;border-bottom:none;width:auto}
+    .nav-toggle{display:block}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="/" class="mark" aria-label="ALM — home">
+      <span class="amberbar"></span>
+      <span class="letters">ALM</span>
+    </a>
+    <nav id="site-nav">
+      <a href="/#perche">Perché ALM</a>
+      <a href="/#servizi">Cosa faccio</a>
+      <a href="/#metodo">Metodo</a>
+      <a href="/#perchi">Per chi</a>
+      <a href="/#strumenti">Strumenti</a>
+      <a href="/errori-vendite-pmi-manifatturiere.html">Articoli</a>
+      <a href="media.html">Media</a>
+      <a href="/#contatti">Contatti</a>
+      <a href="/contatti.html" class="btn-nav">Richiedi consulenza</a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Apri il menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <article class="article" style="max-width:980px">
+    <p class="eyebrow">// Prezzi · Margini · Manuale gratuito</p>
+    <h1>Margine e ricarico: il manuale pratico</h1>
+    <p class="by">ALM · di Alberto Mariani</p>
+    <p class="lead">“Ci mettiamo il 30%.” Detto da due persone diverse, può voler dire due prezzi diversi e due conti economici diversi. Margine e ricarico sembrano la stessa cosa, ma uno si calcola sul costo e l’altro sul prezzo, e confonderli costa caro.</p>
+
+    <div class="hero-grid">
+      <div>
+        <h2 style="margin-top:0"><span class="n">→</span>Cosa trovi nel manuale</h2>
+        <ul class="inside">
+          <li>Le due definizioni, spiegate senza giri di parole;</li>
+          <li>le quattro formule da sapere a memoria e come passare dall’una all’altra;</li>
+          <li>la tabella di conversione da tenere sulla scrivania;</li>
+          <li>l’errore più costoso: quanto si perde ricaricando il margine che si vuole ottenere;</li>
+          <li>cosa fa davvero uno sconto all’utile, e quanti pezzi in più servono per compensarlo;</li>
+          <li>il metodo per fare il prezzo partendo dal margine, e cinque regole operative.</li>
+        </ul>
+    <div class="dl" id="dl" role="region" aria-labelledby="dl-title">
+      <h3 id="dl-title">Scarica il manuale gratuito</h3>
+      <p>14 pagine in PDF, da leggere in dieci minuti, stampare o girare alla rete vendita. Lasciami un contatto e il download parte subito.</p>
+      <form id="leadform" novalidate>
+        <div><label class="t" for="l-nome">Nome e cognome</label><input id="l-nome" type="text" autocomplete="name" required></div>
+        <div><label class="t" for="l-azienda">Azienda (facoltativo)</label><input id="l-azienda" type="text" autocomplete="organization"></div>
+        <div>
+          <span class="t">Come preferisci essere contattato</span>
+          <div class="chan" role="radiogroup">
+            <label><input type="radio" name="canale" value="email" checked> Email</label>
+            <label><input type="radio" name="canale" value="whatsapp"> WhatsApp</label>
+          </div>
+        </div>
+        <div><label class="t" for="l-contatto" id="l-contatto-lab">La tua email</label><input id="l-contatto" type="email" autocomplete="email" required></div>
+        <label class="chk"><input type="checkbox" id="l-privacy" required> <span>Ho letto la <a href="/privacy.html" target="_blank" rel="noopener">privacy policy</a> e acconsento a essere ricontattato in merito a questa richiesta.</span></label>
+        <label class="chk"><input type="checkbox" id="l-mkt"> <span>Voglio ricevere ogni tanto nuovi strumenti e approfondimenti di ALM (facoltativo).</span></label>
+        <div class="hp" aria-hidden="true"><label>Non compilare<input type="text" id="l-hp" tabindex="-1" autocomplete="off"></label></div>
+        <p class="err" id="l-err" role="alert"></p>
+        <button type="submit" id="l-btn">Scarica il manuale in PDF</button>
+        <p class="fine">File PDF, 2,7 MB. Nessuna newsletter senza il tuo consenso.</p>
+      </form>
+      <div class="done">
+        <a class="getfile" href="/download/manuale-margine-ricarico-ALM.pdf" download>Scarica il manuale in PDF</a>
+        <p>Se il download non parte da solo, usa il pulsante qui sopra.</p>
+      </div>
+    </div>
+      </div>
+      <div class="prev">
+        <img src="/download/anteprima-manuale-1.webp" width="1067" height="600" alt="Pagina del manuale: stesso 30%, due prezzi diversi, 130 euro con il ricarico e 142,86 euro con il margine" loading="lazy">
+        <img src="/download/anteprima-manuale-2.webp" width="1067" height="600" alt="Pagina del manuale: su un milione di fatturato mancano 69.231 euro di utile lordo confondendo margine e ricarico" loading="lazy">
+        <span class="cap">Due delle 14 pagine del manuale</span>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <p>Vuoi capire come si comportano margini e listini nella tua azienda? Posso guardare insieme a te prezzi, sconti e condizioni di vendita. Una prima chiacchierata è senza impegno.</p>
+      <a href="/contatti.html">Parliamone →</a>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="letters">ALM</div>
+      <div class="pay" style="font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin-top:8px">Consulenza e management aziendale</div>
+      <a class="foot-link" href="/contatti.html">Contatti</a>
+      <a class="foot-link" href="/errori-vendite-pmi-manifatturiere.html">Articoli</a>
+      <a class="foot-link" href="/calcolatore.html">Calcolatore economico</a>
+      <a class="foot-link" href="/privacy.html">Privacy &amp; note legali</a>
+    </div>
+    <div class="meta">
+      Alberto Mariani · Ditta individuale<br>
+      P.IVA 02798730061 · © 2026
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle=document.getElementById('nav-toggle');
+  const nav=document.getElementById('site-nav');
+  toggle.addEventListener('click',()=>{
+    const isOpen=nav.classList.toggle('open');
+    toggle.classList.toggle('open',isOpen);
+    toggle.setAttribute('aria-expanded',isOpen?'true':'false');
+    toggle.setAttribute('aria-label',isOpen?'Chiudi il menu':'Apri il menu');
+  });
+  nav.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click',()=>{
+      nav.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.setAttribute('aria-label','Apri il menu');
+    });
+  });
+
+</script>
+<script>
+(function(){
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycby9lri6DL-SnFYJuVGcVJSCe3ZL5NH4b5rCFa74QJmD-qK1HrAo1uwQzpjUxEr7DVpB/exec';
+  var FILE = '/download/manuale-margine-ricarico-ALM.pdf';
+  var KEY = 'alm_lead_ok';
+  var box = document.getElementById('dl'), form = document.getElementById('leadform'),
+      cIn = document.getElementById('l-contatto'), cLab = document.getElementById('l-contatto-lab'),
+      err = document.getElementById('l-err'), btn = document.getElementById('l-btn');
+  function sblocca(scarica){
+    box.classList.add('ok');
+    try { localStorage.setItem(KEY, '1'); } catch(e){}
+    if (scarica) window.location.href = FILE;
+  }
+  try { if (localStorage.getItem(KEY) === '1') sblocca(false); } catch(e){}
+
+  Array.prototype.forEach.call(form.querySelectorAll('input[name=canale]'), function(r){
+    r.addEventListener('change', function(){
+      var wa = form.querySelector('input[name=canale]:checked').value === 'whatsapp';
+      cIn.type = wa ? 'tel' : 'email'; cIn.autocomplete = wa ? 'tel' : 'email'; cIn.inputMode = wa ? 'tel' : 'email';
+      cLab.textContent = wa ? 'Il tuo numero WhatsApp' : 'La tua email';
+      cIn.value = ''; err.textContent = '';
+    });
+  });
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault(); err.textContent = '';
+    var nome = document.getElementById('l-nome').value.trim(), az = document.getElementById('l-azienda').value.trim();
+    var canale = form.querySelector('input[name=canale]:checked').value, cont = cIn.value.trim();
+    if (document.getElementById('l-hp').value) return;
+    if (nome.length < 2){ err.textContent = 'Scrivi il tuo nome.'; return; }
+    if (canale === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cont)){ err.textContent = 'Controlla l’indirizzo email.'; return; }
+    if (canale === 'whatsapp' && cont.replace(/[^\d]/g, '').length < 8){ err.textContent = 'Controlla il numero, con il prefisso se non è italiano.'; return; }
+    if (!document.getElementById('l-privacy').checked){ err.textContent = 'Serve il consenso privacy per continuare.'; return; }
+    btn.disabled = true; btn.textContent = 'Un attimo…';
+    var data = { strumento: 'Manuale margine e ricarico (manuale-margine-ricarico.html)', nome: nome, azienda: az || '—',
+      canale: canale, contatto: cont, marketing: document.getElementById('l-mkt').checked ? 'sì' : 'no' };
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+      .catch(function(){}).then(function(){
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { tool: 'manuale_margine', canale: canale });
+        sblocca(true);
+      });
+  });
+})();
+</script>
+</body>
+</html>
