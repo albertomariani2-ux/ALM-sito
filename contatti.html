@@ -126,6 +126,8 @@
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycby9lri6DL-SnFYJuVGcVJSCe3ZL5NH4b5rCFa74QJmD-qK1HrAo1uwQzpjUxEr7DVpB/exec';
   var f = document.getElementById('contatti'), err = document.getElementById('err'), btn = document.getElementById('invia');
   function v(id){ return document.getElementById(id).value.trim(); }
+  f.addEventListener('input', function(){ err.textContent = ''; });
+  f.addEventListener('change', function(){ err.textContent = ''; });
   f.addEventListener('submit', function(ev){
     ev.preventDefault();
     err.textContent = '';
