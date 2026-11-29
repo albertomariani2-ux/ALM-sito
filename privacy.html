@@ -1,14 +1,8 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ENG3Y8VG8P"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-ENG3Y8VG8P');
-</script>
+<!-- Google Analytics solo con consenso -->
+<script src="/consenso-cookie.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy & note legali — ALM</title>
@@ -49,6 +43,8 @@
   .box{background:#fff;border:1px solid var(--line-light);padding:22px 24px;margin:8px 0 4px}
   .box .k{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);display:block;margin-bottom:8px}
   .box strong{font-weight:600}
+  .prefs{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.05em;background:var(--ink);color:#fff;border:none;padding:11px 16px;cursor:pointer}
+  .prefs:hover{background:#24333F}
   code{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:#EDEBE5;padding:1px 5px}
 
   footer{background:var(--ink-deep);color:#8A96A0;padding:40px 0}
@@ -112,11 +108,12 @@
     <p>Il trattamento si fonda sul legittimo interesse del titolare a presentare il sito in modo coerente. Maggiori informazioni nella <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy di Google</a>.</p>
 
     <h2><span class="n">05</span> Statistiche di visita (Google Analytics)</h2>
-    <p>Il sito utilizza <strong>Google Analytics 4</strong>, servizio di Google Ireland Ltd., per raccogliere statistiche aggregate sulle visite: pagine viste, provenienza, dispositivo, durata della visita e uso degli strumenti. Questi dati servono solo a capire quali contenuti sono utili e a migliorare il sito; il titolare non li usa per identificarti.</p>
-    <p>Google Analytics installa cookie propri (ad esempio <code>_ga</code>) e i dati possono essere trasferiti negli Stati Uniti con le garanzie indicate al punto 03. Puoi impedire la raccolta installando il <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">componente di disattivazione di Google Analytics</a> o bloccando i cookie di terze parti nel tuo browser.</p>
+    <p>Solo se lo accetti nel banner che compare alla prima visita, il sito utilizza <strong>Google Analytics 4</strong>, servizio di Google Ireland Ltd., per raccogliere statistiche aggregate sulle visite: pagine viste, provenienza, dispositivo, durata della visita e uso degli strumenti. Questi dati servono solo a capire quali contenuti sono utili e a migliorare il sito; il titolare non li usa per identificarti.</p>
+    <p>Google Analytics installa cookie propri (ad esempio <code>_ga</code>) e i dati possono essere trasferiti negli Stati Uniti con le garanzie indicate al punto 03. Il trattamento si basa sul tuo consenso (art. 6.1.a GDPR): se rifiuti o chiudi il banner, Google Analytics non viene caricato. Puoi cambiare idea in qualsiasi momento:</p>
+    <p><button type="button" class="prefs" onclick="window.almPreferenzeCookie && window.almPreferenzeCookie()">Modifica preferenze cookie</button></p>
 
     <h2><span class="n">06</span> Cookie e memoria del browser</h2>
-    <p>Il sito non utilizza cookie pubblicitari o di profilazione. Gli unici cookie sono quelli statistici di Google Analytics descritti al punto 05.</p>
+    <p>Il sito non utilizza cookie pubblicitari o di profilazione. Gli unici cookie sono quelli statistici di Google Analytics descritti al punto 05, installati solo dopo il tuo consenso. La tua scelta viene ricordata nella memoria locale del browser (<code>alm_cookie_consent</code>); se rifiuti, il banner ti verrà riproposto non prima di sei mesi.</p>
     <p>Dopo che hai compilato il modulo di uno strumento, la pagina salva nella memoria locale del browser un indicatore tecnico (<code>alm_lead_ok</code>) per non chiederti di nuovo i dati. Non contiene dati personali e puoi cancellarlo svuotando i dati del sito dal browser.</p>
 
     <h2><span class="n">07</span> Contatti diretti</h2>
