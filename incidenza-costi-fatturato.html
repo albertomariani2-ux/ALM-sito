@@ -86,6 +86,29 @@
   .cta-box p{margin-top:0;color:#C7CFD6}
   .cta-box a{display:inline-block;margin-top:16px;background:var(--amber);color:var(--ink-deep);text-decoration:none;padding:13px 22px;font-family:"IBM Plex Mono",monospace;font-size:.85rem;letter-spacing:.05em}
   .cta-box a:hover{background:#ffb62e}
+  .dl{margin-top:30px;background:var(--ink-deep);color:#fff;padding:26px 24px;border-top:4px solid var(--amber)}
+  .dl h3{font-family:"Oswald",sans-serif;font-weight:600;text-transform:uppercase;font-size:1.25rem;letter-spacing:.02em}
+  .dl p{margin-top:10px;color:#C7CFD6;font-size:.98rem}
+  .dl ul{margin:12px 0 0 18px;color:#C7CFD6;font-size:.95rem}
+  .dl form{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .dl .t{display:block;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#B9C2CB;margin-bottom:5px}
+  .dl input[type=text],.dl input[type=email],.dl input[type=tel]{width:100%;padding:11px 12px;font:inherit;font-size:1rem;border:1px solid var(--line);background:#1E2C37;color:#fff}
+  .dl input:focus{outline:2px solid var(--amber);outline-offset:1px}
+  .dl .chan{display:flex;gap:18px;font-size:.95rem}
+  .dl .chan label{display:flex;align-items:center;gap:7px;cursor:pointer}
+  .dl .chan input,.dl .chk input{accent-color:var(--amber);width:17px;height:17px}
+  .dl .chk{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;line-height:1.45;color:#B9C2CB}
+  .dl .chk input{margin-top:2px;flex:none}
+  .dl .chk a{color:var(--amber)}
+  .dl .err{margin:0;font-size:.88rem;color:#F2806F;min-height:1em}
+  .dl button,.dl .getfile{display:inline-block;background:var(--amber);color:var(--ink-deep);border:none;padding:14px 22px;font-family:"IBM Plex Mono",monospace;font-size:.88rem;letter-spacing:.05em;cursor:pointer;text-decoration:none;text-align:center}
+  .dl button:hover,.dl .getfile:hover{background:#ffb62e}
+  .dl button:focus-visible,.dl .getfile:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .dl .fine{margin:0;font-size:.78rem;color:#8A96A0}
+  .dl .done{display:none}
+  .dl.ok form{display:none}
+  .dl.ok .done{display:block;margin-top:18px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   @media(max-width:560px){.calc .row{grid-template-columns:1fr 110px 62px}}
 
   footer{background:var(--ink-deep);color:#8A96A0;padding:52px 0 44px}
@@ -180,6 +203,38 @@
     <div class="formula">=B3/$B$2</div>
     <p>Poi formatta la colonna C come percentuale e trascina la formula verso il basso. Il simbolo del dollaro blocca la cella del fatturato, così il divisore resta lo stesso per tutte le righe. Aggiungi una colonna per ogni mese e ottieni subito l'andamento.</p>
 
+    <div class="dl" id="dl" role="region" aria-labelledby="dl-title">
+      <h3 id="dl-title">Scarica il modello Excel già pronto</h3>
+      <p>Se non vuoi costruirlo da zero, ti regalo il foglio che uso io:</p>
+      <ul>
+        <li>12 mesi più il totale anno, con sei voci di costo rinominabili;</li>
+        <li>incidenza di ogni voce e margine residuo calcolati in automatico;</li>
+        <li>grafico dell’andamento mese per mese.</li>
+      </ul>
+      <form id="leadform" novalidate>
+        <div><label class="t" for="l-nome">Nome e cognome</label><input id="l-nome" type="text" autocomplete="name" required></div>
+        <div><label class="t" for="l-azienda">Azienda (facoltativo)</label><input id="l-azienda" type="text" autocomplete="organization"></div>
+        <div>
+          <span class="t">Come preferisci essere contattato</span>
+          <div class="chan" role="radiogroup">
+            <label><input type="radio" name="canale" value="email" checked> Email</label>
+            <label><input type="radio" name="canale" value="whatsapp"> WhatsApp</label>
+          </div>
+        </div>
+        <div><label class="t" for="l-contatto" id="l-contatto-lab">La tua email</label><input id="l-contatto" type="email" autocomplete="email" required></div>
+        <label class="chk"><input type="checkbox" id="l-privacy" required> <span>Ho letto la <a href="/privacy.html" target="_blank" rel="noopener">privacy policy</a> e acconsento a essere ricontattato in merito a questa richiesta.</span></label>
+        <label class="chk"><input type="checkbox" id="l-mkt"> <span>Voglio ricevere ogni tanto nuovi strumenti e approfondimenti di ALM (facoltativo).</span></label>
+        <div class="hp" aria-hidden="true"><label>Non compilare<input type="text" id="l-hp" tabindex="-1" autocomplete="off"></label></div>
+        <p class="err" id="l-err" role="alert"></p>
+        <button type="submit" id="l-btn">Scarica il modello gratuito</button>
+        <p class="fine">File Excel (.xlsx), si apre anche con Google Fogli e LibreOffice. Nessuna newsletter senza il tuo consenso.</p>
+      </form>
+      <div class="done">
+        <a class="getfile" href="/download/modello-incidenza-costi-ALM.xlsx" download>Scarica il modello Excel</a>
+        <p>Se il download non parte da solo, usa il pulsante qui sopra.</p>
+      </div>
+    </div>
+
     <h2><span class="n">06</span>E il costo del venduto?</h2>
     <p>Il costo del venduto è una voce diversa e più stretta: comprende solo i costi direttamente legati ai prodotti che hai venduto nel periodo. Per chi produce si calcola in genere così:</p>
     <div class="formula">Costo del venduto = rimanenze iniziali + acquisti e costi diretti di produzione − rimanenze finali</div>
@@ -205,7 +260,7 @@
       <div class="pay" style="font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin-top:8px">Consulenza e management aziendale</div>
       <a class="foot-link" href="/contatti.html">Contatti</a>
       <a class="foot-link" href="/errori-vendite-pmi-manifatturiere.html">Articoli</a>
-      <a class="foot-link" href="/calcolatore.html">Calcolatore trattative</a>
+      <a class="foot-link" href="/calcolatore.html">Calcolatore economico</a>
       <a class="foot-link" href="/privacy.html">Privacy &amp; note legali</a>
     </div>
     <div class="meta">
@@ -244,6 +299,50 @@
     }
     [f,...costs].forEach(e=>e.addEventListener('input',calc));
   })();
+</script>
+<script>
+(function(){
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycby9lri6DL-SnFYJuVGcVJSCe3ZL5NH4b5rCFa74QJmD-qK1HrAo1uwQzpjUxEr7DVpB/exec';
+  var FILE = '/download/modello-incidenza-costi-ALM.xlsx';
+  var KEY = 'alm_lead_ok';
+  var box = document.getElementById('dl'), form = document.getElementById('leadform'),
+      cIn = document.getElementById('l-contatto'), cLab = document.getElementById('l-contatto-lab'),
+      err = document.getElementById('l-err'), btn = document.getElementById('l-btn');
+  function sblocca(scarica){
+    box.classList.add('ok');
+    try { localStorage.setItem(KEY, '1'); } catch(e){}
+    if (scarica) window.location.href = FILE;
+  }
+  try { if (localStorage.getItem(KEY) === '1') sblocca(false); } catch(e){}
+
+  Array.prototype.forEach.call(form.querySelectorAll('input[name=canale]'), function(r){
+    r.addEventListener('change', function(){
+      var wa = form.querySelector('input[name=canale]:checked').value === 'whatsapp';
+      cIn.type = wa ? 'tel' : 'email'; cIn.autocomplete = wa ? 'tel' : 'email'; cIn.inputMode = wa ? 'tel' : 'email';
+      cLab.textContent = wa ? 'Il tuo numero WhatsApp' : 'La tua email';
+      cIn.value = ''; err.textContent = '';
+    });
+  });
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault(); err.textContent = '';
+    var nome = document.getElementById('l-nome').value.trim(), az = document.getElementById('l-azienda').value.trim();
+    var canale = form.querySelector('input[name=canale]:checked').value, cont = cIn.value.trim();
+    if (document.getElementById('l-hp').value) return;
+    if (nome.length < 2){ err.textContent = 'Scrivi il tuo nome.'; return; }
+    if (canale === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cont)){ err.textContent = 'Controlla l’indirizzo email.'; return; }
+    if (canale === 'whatsapp' && cont.replace(/[^\d]/g, '').length < 8){ err.textContent = 'Controlla il numero, con il prefisso se non è italiano.'; return; }
+    if (!document.getElementById('l-privacy').checked){ err.textContent = 'Serve il consenso privacy per continuare.'; return; }
+    btn.disabled = true; btn.textContent = 'Un attimo…';
+    var data = { strumento: 'Modello Excel incidenza costi (incidenza-costi-fatturato.html)', nome: nome, azienda: az || '—',
+      canale: canale, contatto: cont, marketing: document.getElementById('l-mkt').checked ? 'sì' : 'no' };
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+      .catch(function(){}).then(function(){
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { tool: 'modello_incidenza', canale: canale });
+        sblocca(true);
+      });
+  });
+})();
 </script>
 </body>
 </html>
