@@ -74,6 +74,18 @@
     color: #888;
     margin-top: 20px;
   }
+  .chk {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 1.45;
+    margin-top: 16px;
+  }
+  .chk input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
+  .err { color: #B23A2E; font-size: 14px; min-height: 1em; margin-top: 14px; }
+  button[disabled] { opacity: .7; cursor: wait; }
 </style>
 </head>
 <body>
@@ -82,34 +94,70 @@
     <h1>Contattami</h1>
     <p class="intro">Compila il form per una consulenza senza impegno. Ti risponderò il prima possibile.</p>
 
-    <form name="contatti" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/grazie.html">
-      <input type="hidden" name="form-name" value="contatti">
-      <p style="display:none">
-        <label>Non compilare se sei umano: <input name="bot-field"></label>
+    <form id="contatti" novalidate>
+      <p style="position:absolute;left:-9999px" aria-hidden="true">
+        <label>Non compilare se sei umano: <input id="bot-field" tabindex="-1" autocomplete="off"></label>
       </p>
 
       <label for="nome">Nome e Cognome *</label>
-      <input type="text" id="nome" name="nome" required>
+      <input type="text" id="nome" name="nome" autocomplete="name" required>
 
       <label for="azienda">Azienda</label>
-      <input type="text" id="azienda" name="azienda">
+      <input type="text" id="azienda" name="azienda" autocomplete="organization">
 
       <label for="email">Email *</label>
-      <input type="email" id="email" name="email" required>
+      <input type="email" id="email" name="email" autocomplete="email" required>
 
-      <label for="telefono">Telefono</label>
-      <input type="tel" id="telefono" name="telefono">
+      <label for="telefono">Telefono / WhatsApp</label>
+      <input type="tel" id="telefono" name="telefono" autocomplete="tel">
 
       <label for="messaggio">Messaggio *</label>
       <textarea id="messaggio" name="messaggio" required></textarea>
 
-      <button type="submit">Invia richiesta</button>
+      <label class="chk"><input type="checkbox" id="privacy" required> <span>Ho letto la <a href="/privacy.html" target="_blank" rel="noopener">privacy policy</a> e acconsento a essere ricontattato in merito a questa richiesta. *</span></label>
+      <label class="chk"><input type="checkbox" id="mkt"> <span>Voglio ricevere ogni tanto nuovi strumenti e approfondimenti di ALM (facoltativo).</span></label>
+
+      <p class="err" id="err" role="alert"></p>
+      <button type="submit" id="invia">Invia richiesta</button>
 
       <p class="privacy-note">
-        Inviando il form accetti il trattamento dei dati secondo la <a href="/privacy.html">Privacy Policy</a>.
+        I dati servono solo a risponderti. Dettagli nella <a href="/privacy.html">Privacy Policy</a>.
       </p>
     </form>
   </div>
 
+
+<script>
+(function(){
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycby9lri6DL-SnFYJuVGcVJSCe3ZL5NH4b5rCFa74QJmD-qK1HrAo1uwQzpjUxEr7DVpB/exec';
+  var f = document.getElementById('contatti'), err = document.getElementById('err'), btn = document.getElementById('invia');
+  function v(id){ return document.getElementById(id).value.trim(); }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    err.textContent = '';
+    if (v('bot-field')) return;
+    if (v('nome').length < 2) { err.textContent = 'Scrivi il tuo nome.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) { err.textContent = 'Controlla l’indirizzo email.'; return; }
+    if (v('messaggio').length < 3) { err.textContent = 'Scrivi un messaggio.'; return; }
+    if (!document.getElementById('privacy').checked) { err.textContent = 'Serve il consenso privacy per inviare la richiesta.'; return; }
+    btn.disabled = true; btn.textContent = 'Invio in corso…';
+    var data = {
+      strumento: 'Pagina contatti (contatti.html)',
+      nome: v('nome'), azienda: v('azienda') || '—', canale: 'email', contatto: v('email'),
+      marketing: document.getElementById('mkt').checked ? 'sì' : 'no',
+      telefono: v('telefono') || '—', messaggio: v('messaggio')
+    };
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+      .then(function(){
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { tool: 'contatti' });
+        window.location.href = '/grazie.html';
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = 'Invia richiesta';
+        err.innerHTML = 'Invio non riuscito. Riprova, oppure scrivimi a <a href="mailto:albertomariani2@gmail.com">albertomariani2@gmail.com</a> o su <a href="https://wa.me/393490796956">WhatsApp</a>.';
+      });
+  });
+})();
+</script>
 </body>
 </html>
